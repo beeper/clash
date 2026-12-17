@@ -1,4 +1,4 @@
-FROM --platform=${BUILDPLATFORM} golang:1.27-alpine3.24 as builder
+FROM --platform=${BUILDPLATFORM} golang:1.27.5-alpine3.24 as builder
 
 RUN apk add --no-cache make git ca-certificates tzdata && \
     wget -O /Country.mmdb https://github.com/Dreamacro/maxmind-geoip/releases/latest/download/Country.mmdb
@@ -14,6 +14,8 @@ RUN --mount=target=. \
 
 FROM alpine:3.24
 LABEL org.opencontainers.image.source="https://github.com/Dreamacro/clash"
+
+RUN apk upgrade --no-cache
 
 COPY --from=builder /usr/share/zoneinfo /usr/share/zoneinfo
 COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
